@@ -4,23 +4,71 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行： Plan: 36 to add, 0 to change, 0 to destroy.
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+  # aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
 
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`："E2KM13VDQ7623S"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+Bedrock response: {"output": {"message": {"content": [{"text": "大岡山（おおおかやま）は、東京都目黒区に位置する地域です。以下の点で特徴があります：\n\n1. **名称の由来**：「大岡山」という名前は、かつてこの地域に存在した大岡家の屋敷に由来しています。大岡家は江戸時代の名奉行として有名な大岡忠相の子孫です。\n\n2. **交通アクセス**：東急東横線の大岡山駅があり、東京の中心部へのアクセスが便利です。駅周辺には商業施設や飲食店が多数あり、利便性が高いです。\n\n3. **学園都市**：大岡山は学園都市としても知られており、東京工業大学や武蔵工業大学（現：東京科学大学）などの高等教育機関が立地しています。そのため、学生が多く住む地域でもあります。\n\n4. **自然と文化**：周辺には緑地や公園が多く、閑静な住宅街が広がっています。また、歴史的な建造物や文化的な施設も点在しており、静かな環境と文化的な雰囲気が共存しています。\n\n5. **商業地域**：大岡山駅周辺は商業地域としても発展しており、スーパーマーケットや飲食店、専門店などが並んでいます。特に飲食店は多様で、様々な料理を楽しむことができます。\n\n大岡山は自然、学問、文化が調和した、快適な生活環境を提供する地域です。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 7, "outputTokens": 323, "totalTokens": 330, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-07T01:21:25.646000+00:00 2026/12/07/[$LATEST]60bc7b12caf04e3899f21ff7c9f3035b REPORT RequestId: 10b58ef1-e082-4635-abf7-035be03eabde    Duration: 4393.30 ms    Billed Duration: 4673 ms        Memory Size: 128 MB     Max Memory Used: 90 MB  Init Duration: 279.02 ms
 ```
 
-- 気づき・疑問：
+- 気づき・疑問：　Bedrock初めてなので、ちょっと遊んでみようと思います
 
 ## 宿題
 
